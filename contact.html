@@ -38,7 +38,7 @@
       </select>
       <label for="projectType">Project Type</label>
       <select id="projectType" name="projectType" required>
-        <option value="">Select project type</option><option>Commercial Solar Installation</option><option>Solar Panel Removal &amp; Reinstallation</option><option>Solar Maintenance &amp; Service</option><option>Home Renovation</option><option>3D Modeling</option><option>Solar Planning</option><option>Multi-Service Project</option>
+        <option value="">Select project type</option><option data-service="commercial">Commercial Solar Installation</option><option data-service="removal">Solar Panel Removal &amp; Reinstallation</option><option data-service="maintenance">Solar Maintenance &amp; Service</option><option>Home Renovation</option><option>3D Modeling</option><option>Solar Planning</option><option>Multi-Service Project</option>
       </select>
       <label for="location">Project Location</label>
       <input id="location" name="location" placeholder="City / neighborhood" required />
@@ -50,6 +50,18 @@
   </section>
 </main>
 <footer class="site-footer"><div class="container footer-grid"><div><h3>Rooted Renovations</h3><p>Solar installation, panel removal and reinstallation, and maintenance in Southwest Missouri. Renovation consulting and 3D planning also available.</p></div><div><h4>Contact</h4><p><a href="tel:+14175920300">(417) 592-0300</a><br><a href="mailto:Hello@therootedrenovations.com">Hello@therootedrenovations.com</a></p></div><div><h4>Service Area</h4><p>Joplin, Neosho, Carthage, Webb City, Springfield, and nearby communities.</p></div><div><h4>Quick Links</h4><p><a href="services.html">Services</a><br><a href="contact.html">Contact</a><br><a href="faq.html">FAQ</a><br><a href="privacy.html">Privacy Policy</a></p></div></div><div class="container"><p>© <span id="year"></span> Rooted Renovations.</p></div></footer>
+<script>
+(() => {
+  const service = new URLSearchParams(window.location.search).get('service');
+  const interest = document.getElementById('interest');
+  const project = document.getElementById('projectType');
+  const match = Array.from(project.options).find(option => option.dataset.service && option.dataset.service === service);
+  if (match) {
+    project.value = match.value;
+    if (service !== 'maintenance') interest.value = 'Request a Quote';
+  }
+})();
+</script>
 <script src="script.js"></script>
 </body>
 </html>
