@@ -28,6 +28,9 @@
 @media(max-width:530px){.quote .stage{padding:.85rem}.quote table{font-size:.875rem}.quote th,.quote td{padding:.35rem}}
 .quote-price{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;border:1px solid #d3ddd5;border-radius:.6rem;padding:.75rem 1rem;margin:.55rem 0;background:#f5f9f6}
 .quote-price-amount{font-weight:750;font-variant-numeric:tabular-nums}
+.solar-flow{margin:1rem 0;padding:.6rem;background:#f3f7f3;border:1px solid #dae5dc;border-radius:.7rem}
+.solar-flow svg{display:block;width:100%;height:auto;max-width:34rem;margin-inline:auto}
+.solar-flow figcaption{max-width:62ch;margin:.15rem auto .25rem;font-size:.92rem;color:#294437}
 </style>
 </head>
 <body>
@@ -64,22 +67,92 @@
 <p>If keeping the upfront cost down matters most, start with string. If you want to see what each panel is doing, compare SolarEdge and Enphase. Here’s what you get with each.</p>
 <div class="card">
   <h3>Traditional string inverter <small>Lowest upfront cost</small></h3>
+  <figure class="solar-flow">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-labelledby="string-flow-title string-flow-desc" font-family="system-ui,sans-serif" fill="#203b30">
+      <title id="string-flow-title">Traditional string power flow</title>
+      <desc id="string-flow-desc">Sunlight hits the rooftop panels. Direct current travels under the panels to one main inverter. Alternating current then goes to the home's breaker panel.</desc>
+      <defs>
+        <marker id="string-dc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l8 4-8 4z" fill="#a34917"/></marker>
+        <marker id="string-ac" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l8 4-8 4z" fill="#14734b"/></marker>
+      </defs>
+      <rect x="10" y="8" width="400" height="222" rx="12" fill="#fafdfe" stroke="#dce7ea"/>
+      <circle cx="39" cy="36" r="12" fill="#ffc85a" stroke="#a56a08" stroke-width="1.4"/>
+      <path d="M39 17v4m0 30v4M20 36h4m30 0h4m-33-14 3 3m22 22 3 3m0-28-3 3m-22 22-3 3" stroke="#a56a08" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="68" y="38" font-size="13" font-weight="700">Sunlight</text>
+      <path d="M121 30l15 24m38-24 15 24m38-24 15 24m38-24 15 24" stroke="#c78817" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+      <text x="305" y="69" font-size="12" font-weight="700">Solar</text><text x="305" y="84" font-size="12" font-weight="700">panels</text>
+      <path d="M40 132h272l17 13H25z" fill="#9aaca6" stroke="#60776e" stroke-width="1.5"/><path d="M54 146h252v76H54z" fill="#edf3ee" stroke="#c7d6ce"/>
+      <text x="62" y="164" font-size="12" font-weight="650">Roof cutaway</text>
+      <g><rect x="65" y="62" width="65" height="31" rx="4" fill="#1e4766" stroke="#14324b" stroke-width="2"/><path d="M81 63v29m16-29v29m16-29v29M66 77h63" stroke="#b9d4e5" fill="none" opacity=".8"/></g><g><rect x="145" y="62" width="65" height="31" rx="4" fill="#1e4766" stroke="#14324b" stroke-width="2"/><path d="M161 63v29m16-29v29m16-29v29M146 77h63" stroke="#b9d4e5" fill="none" opacity=".8"/></g><g><rect x="225" y="62" width="65" height="31" rx="4" fill="#1e4766" stroke="#14324b" stroke-width="2"/><path d="M241 63v29m16-29v29m16-29v29M226 77h63" stroke="#b9d4e5" fill="none" opacity=".8"/></g>
+      <path d="M97 93v31H177V93m0 31h80V93m0 31h97v28" fill="none" stroke="#a34917" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#string-dc)"/><path d="M354 186v20H224" fill="none" stroke="#14734b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#string-ac)"/><text x="341" y="143" text-anchor="end" fill="#89380e" font-size="12" font-weight="700">DC from roof</text><rect x="316" y="152" width="76" height="36" rx="6" fill="#fff" stroke="#385049" stroke-width="1.5"/><text x="354" y="166" text-anchor="middle" font-size="11" font-weight="800">Main inverter</text><text x="354" y="180" text-anchor="middle" font-size="10" fill="#355848">DC to AC</text><text x="290" y="199" text-anchor="middle" fill="#10613f" font-size="11" font-weight="700">AC to home</text>
+      <rect x="125" y="192" width="97" height="27" rx="6" fill="#fff" stroke="#56816d" stroke-width="1.5"/>
+      <text x="174" y="209" text-anchor="middle" font-size="11" font-weight="800">Home breaker panel</text>
+    </svg>
+    <figcaption><strong>Follow the power:</strong> Rooftop panels → one main inverter → home. The main inverter makes the electricity usable in your home.</figcaption>
+  </figure>
   <p>Groups of panels share one main inverter. It’s a straightforward option when your roof gets fairly even sun and you want to keep the price down.</p>
   <p><strong>What you can see:</strong> Total solar production, not what each panel makes, in our standard string setup.</p>
   <p><strong>What to weigh:</strong> Shade on one panel can reduce what its group produces. If the main inverter stops, the panels connected to it stop producing usable power until it’s fixed.</p>
 </div>
 <div class="card" style="margin-top:.75rem">
   <h3>SolarEdge with optimizers <small>Individual panel tracking with a main inverter</small></h3>
+  <figure class="solar-flow">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-labelledby="optimizer-flow-title optimizer-flow-desc" font-family="system-ui,sans-serif" fill="#203b30">
+      <title id="optimizer-flow-title">SolarEdge power flow</title>
+      <desc id="optimizer-flow-desc">Sunlight hits the rooftop panels. Each panel feeds an optimizer underneath it. Direct current travels to the main inverter, which sends alternating current to the home’s breaker panel.</desc>
+      <defs>
+        <marker id="optimizer-dc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l8 4-8 4z" fill="#a34917"/></marker>
+        <marker id="optimizer-ac" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l8 4-8 4z" fill="#14734b"/></marker>
+      </defs>
+      <rect x="10" y="8" width="400" height="222" rx="12" fill="#fafdfe" stroke="#dce7ea"/>
+      <circle cx="39" cy="36" r="12" fill="#ffc85a" stroke="#a56a08" stroke-width="1.4"/>
+      <path d="M39 17v4m0 30v4M20 36h4m30 0h4m-33-14 3 3m22 22 3 3m0-28-3 3m-22 22-3 3" stroke="#a56a08" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="68" y="38" font-size="13" font-weight="700">Sunlight</text>
+      <path d="M121 30l15 24m38-24 15 24m38-24 15 24m38-24 15 24" stroke="#c78817" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+      <text x="305" y="69" font-size="12" font-weight="700">Solar</text><text x="305" y="84" font-size="12" font-weight="700">panels</text>
+      <path d="M40 132h272l17 13H25z" fill="#9aaca6" stroke="#60776e" stroke-width="1.5"/><path d="M54 146h252v76H54z" fill="#edf3ee" stroke="#c7d6ce"/>
+      <text x="62" y="164" font-size="12" font-weight="650">Roof cutaway</text>
+      <g><rect x="65" y="62" width="65" height="31" rx="4" fill="#1e4766" stroke="#14324b" stroke-width="2"/><path d="M81 63v29m16-29v29m16-29v29M66 77h63" stroke="#b9d4e5" fill="none" opacity=".8"/></g><g><rect x="145" y="62" width="65" height="31" rx="4" fill="#1e4766" stroke="#14324b" stroke-width="2"/><path d="M161 63v29m16-29v29m16-29v29M146 77h63" stroke="#b9d4e5" fill="none" opacity=".8"/></g><g><rect x="225" y="62" width="65" height="31" rx="4" fill="#1e4766" stroke="#14324b" stroke-width="2"/><path d="M241 63v29m16-29v29m16-29v29M226 77h63" stroke="#b9d4e5" fill="none" opacity=".8"/></g>
+      <path d="M97 116v8H177V116m0 8h80v-8m0 8h97v28" fill="none" stroke="#a34917" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#optimizer-dc)"/><path d="M354 186v20H224" fill="none" stroke="#14734b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#optimizer-ac)"/><text x="341" y="143" text-anchor="end" fill="#89380e" font-size="12" font-weight="700">DC from roof</text><rect x="316" y="152" width="76" height="36" rx="6" fill="#fff" stroke="#385049" stroke-width="1.5"/><text x="354" y="166" text-anchor="middle" font-size="11" font-weight="800">Main inverter</text><text x="354" y="180" text-anchor="middle" font-size="10" fill="#355848">DC to AC</text><text x="290" y="199" text-anchor="middle" fill="#10613f" font-size="11" font-weight="700">AC to home</text><g><path d="M97 93v8" stroke="#a34917" stroke-width="2.5"/><rect x="85" y="101" rx="3" width="24" height="15" fill="#fff0d6" stroke="#a34917" stroke-width="1.7"/><text x="97" y="112" text-anchor="middle" font-size="8" font-weight="800">OPT</text></g><g><path d="M177 93v8" stroke="#a34917" stroke-width="2.5"/><rect x="165" y="101" rx="3" width="24" height="15" fill="#fff0d6" stroke="#a34917" stroke-width="1.7"/><text x="177" y="112" text-anchor="middle" font-size="8" font-weight="800">OPT</text></g><g><path d="M257 93v8" stroke="#a34917" stroke-width="2.5"/><rect x="245" y="101" rx="3" width="24" height="15" fill="#fff0d6" stroke="#a34917" stroke-width="1.7"/><text x="257" y="112" text-anchor="middle" font-size="8" font-weight="800">OPT</text></g>
+      <rect x="125" y="192" width="97" height="27" rx="6" fill="#fff" stroke="#56816d" stroke-width="1.5"/>
+      <text x="174" y="209" text-anchor="middle" font-size="11" font-weight="800">Home breaker panel</text>
+    </svg>
+    <figcaption><strong>Follow the power:</strong> Rooftop panels → optimizers under the panels → one main inverter → home. The optimizers manage each panel; the main inverter converts the power.</figcaption>
+  </figure>
   <p>Each panel gets a small device that helps it get the most out of the sunlight it receives. The panels still share a main inverter.</p>
   <p><strong>What you can see:</strong> See how each panel is performing in the app. That makes it easier to spot a panel that’s lagging behind.</p>
   <p><strong>What to weigh:</strong> Worth comparing if you have some shade or panels facing different directions and want individual panel tracking. The setup still relies on the main inverter.</p>
 </div>
 <div class="card" style="margin-top:.75rem">
   <h3>Enphase microinverters <small>Our premium pick for panel-by-panel independence</small></h3>
+  <figure class="solar-flow">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-labelledby="micro-flow-title micro-flow-desc" font-family="system-ui,sans-serif" fill="#203b30">
+      <title id="micro-flow-title">Enphase microinverter power flow</title>
+      <desc id="micro-flow-desc">Sunlight hits the rooftop panels. A small inverter under each panel converts its output to alternating current on the roof. Power travels to the home’s breaker panel without a shared main inverter.</desc>
+      <defs>
+        <marker id="micro-dc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l8 4-8 4z" fill="#a34917"/></marker>
+        <marker id="micro-ac" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l8 4-8 4z" fill="#14734b"/></marker>
+      </defs>
+      <rect x="10" y="8" width="400" height="222" rx="12" fill="#fafdfe" stroke="#dce7ea"/>
+      <circle cx="39" cy="36" r="12" fill="#ffc85a" stroke="#a56a08" stroke-width="1.4"/>
+      <path d="M39 17v4m0 30v4M20 36h4m30 0h4m-33-14 3 3m22 22 3 3m0-28-3 3m-22 22-3 3" stroke="#a56a08" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="68" y="38" font-size="13" font-weight="700">Sunlight</text>
+      <path d="M121 30l15 24m38-24 15 24m38-24 15 24m38-24 15 24" stroke="#c78817" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4"/>
+      <text x="305" y="69" font-size="12" font-weight="700">Solar</text><text x="305" y="84" font-size="12" font-weight="700">panels</text>
+      <path d="M40 132h272l17 13H25z" fill="#9aaca6" stroke="#60776e" stroke-width="1.5"/><path d="M54 146h252v76H54z" fill="#edf3ee" stroke="#c7d6ce"/>
+      <text x="62" y="164" font-size="12" font-weight="650">Roof cutaway</text>
+      <g><rect x="65" y="62" width="65" height="31" rx="4" fill="#1e4766" stroke="#14324b" stroke-width="2"/><path d="M81 63v29m16-29v29m16-29v29M66 77h63" stroke="#b9d4e5" fill="none" opacity=".8"/></g><g><rect x="145" y="62" width="65" height="31" rx="4" fill="#1e4766" stroke="#14324b" stroke-width="2"/><path d="M161 63v29m16-29v29m16-29v29M146 77h63" stroke="#b9d4e5" fill="none" opacity=".8"/></g><g><rect x="225" y="62" width="65" height="31" rx="4" fill="#1e4766" stroke="#14324b" stroke-width="2"/><path d="M241 63v29m16-29v29m16-29v29M226 77h63" stroke="#b9d4e5" fill="none" opacity=".8"/></g>
+      <path d="M97 116v8h257v82H224" fill="none" stroke="#14734b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#micro-ac)"/><path d="M177 116v8m80-8v8" fill="none" stroke="#14734b" stroke-width="3"/><text x="344" y="164" text-anchor="end" fill="#10613f" font-size="12" font-weight="700">AC from roof</text><g><path d="M97 93v8" stroke="#a34917" stroke-width="2.5"/><rect x="85" y="101" rx="3" width="24" height="15" fill="#e2f2ea" stroke="#14734b" stroke-width="1.7"/><text x="97" y="112" text-anchor="middle" font-size="8" font-weight="800">MICRO</text></g><g><path d="M177 93v8" stroke="#a34917" stroke-width="2.5"/><rect x="165" y="101" rx="3" width="24" height="15" fill="#e2f2ea" stroke="#14734b" stroke-width="1.7"/><text x="177" y="112" text-anchor="middle" font-size="8" font-weight="800">MICRO</text></g><g><path d="M257 93v8" stroke="#a34917" stroke-width="2.5"/><rect x="245" y="101" rx="3" width="24" height="15" fill="#e2f2ea" stroke="#14734b" stroke-width="1.7"/><text x="257" y="112" text-anchor="middle" font-size="8" font-weight="800">MICRO</text></g>
+      <rect x="125" y="192" width="97" height="27" rx="6" fill="#fff" stroke="#56816d" stroke-width="1.5"/>
+      <text x="174" y="209" text-anchor="middle" font-size="11" font-weight="800">Home breaker panel</text>
+    </svg>
+    <figcaption><strong>Follow the power:</strong> Rooftop panels → a small inverter under each panel → home. Power is converted on the roof, so there’s no shared main inverter.</figcaption>
+  </figure>
   <p>Each panel has its own small inverter. There’s no single main inverter for the whole array. If one microinverter fails, the other panels can keep working.</p>
   <p><strong>What you can see:</strong> See how much each panel produces in the Enphase app.</p>
   <p><strong>What to weigh:</strong> A good option to compare on roofs with multiple angles or uneven sun, especially if you want each panel to work independently.</p>
 </div>
+<p class="muted"><small>Illustrations show the general power path, not installation wiring.</small></p>
 <p>Still deciding? Choose <strong>Compare all</strong> to see what each would cost. You’re not committing to a system. For power during an outage, ask about a separate backup setup.</p>
 <label for="system">Your preference</label><select id="system" required><option value="compare">Compare all / not sure</option><option value="string">Traditional string inverter</option><option value="solaredge">SolarEdge with optimizers</option><option value="enphase">Enphase microinverters</option></select>
 <div class="cta-row"><button class="btn secondary" type="button" data-back>Back</button><button class="btn" type="submit">Show my estimate</button></div>
