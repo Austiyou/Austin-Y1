@@ -58,13 +58,27 @@
 <div class="cta-row"><button class="btn secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next: Equipment options</button></div>
 </section>
 <section class="card stage" data-stage="2" aria-labelledby="stage-2" hidden>
-<h2 tabindex="-1" id="stage-2">Choose a setup to explore</h2>
-<p>You don’t have to choose a brand to request a quote. Your roof, shade, service and design may change which options make sense.</p>
-<div class="table-wrap" role="region" aria-label="Solar equipment comparison" tabindex="0"><table><thead><tr><th scope="col">Setup</th><th scope="col">How it works</th></tr></thead><tbody>
-<tr><th scope="row">Traditional string inverter</th><td>Groups of panels feed a central inverter. A candidate for straightforward layouts, subject to design and equipment requirements.</td></tr>
-<tr><th scope="row">SolarEdge with optimizers</th><td>Panel-level DC optimization paired with a central inverter. Different from a traditional string-only setup.</td></tr>
-<tr><th scope="row">Enphase microinverters</th><td>Microinverters convert power at the panel level. Final layout, service and equipment compatibility matter.</td></tr>
-</tbody></table></div>
+<h2 tabindex="-1" id="stage-2">Which solar setup fits your home?</h2>
+<p>All three turn power from your panels into electricity your home can use. The difference is <strong>where that happens</strong> and <strong>how much you can see in the app</strong>.</p>
+<div class="card">
+  <h3>Traditional string inverter <small>Lowest upfront cost</small></h3>
+  <p>Groups of panels share one main inverter. It’s a straightforward option when your roof gets fairly even sun and you want to keep the price down.</p>
+  <p><strong>What you can see:</strong> Total solar production, not what each panel makes, in our standard string setup.</p>
+  <p><strong>What to weigh:</strong> Shade on one panel can reduce what its group produces. If the main inverter stops, the panels connected to it stop producing usable power until it’s fixed.</p>
+</div>
+<div class="card" style="margin-top:.75rem">
+  <h3>SolarEdge with optimizers <small>Individual panel tracking with a main inverter</small></h3>
+  <p>Each panel gets a small device that helps it get the most out of the sunlight it receives. The panels still share a main inverter.</p>
+  <p><strong>What you can see:</strong> See how each panel is performing in the app. That makes it easier to spot a panel that’s lagging behind.</p>
+  <p><strong>What to weigh:</strong> Worth comparing if you have some shade or panels facing different directions and want individual panel tracking. The setup still relies on the main inverter.</p>
+</div>
+<div class="card" style="margin-top:.75rem">
+  <h3>Enphase microinverters <small>Our premium pick for panel-by-panel independence</small></h3>
+  <p>Each panel has its own small inverter. There’s no single main inverter for the whole array. If one microinverter fails, the other panels can keep working.</p>
+  <p><strong>What you can see:</strong> See how much each panel produces in the Enphase app.</p>
+  <p><strong>What to weigh:</strong> A good option to compare on roofs with multiple angles or uneven sun, especially if you want each panel to work independently.</p>
+</div>
+<p>Not sure? Choose <strong>Compare all</strong> to see the rough cash estimates side by side. SolarEdge and Enphase use the same base rate in this estimator. None of these setups provides outage backup by itself.</p>
 <label for="system">Your preference</label><select id="system" required><option value="compare">Compare all / not sure</option><option value="string">Traditional string inverter</option><option value="solaredge">SolarEdge with optimizers</option><option value="enphase">Enphase microinverters</option></select>
 <div class="cta-row"><button class="btn secondary" type="button" data-back>Back</button><button class="btn" type="submit">Show my rough estimate</button></div>
 </section>
