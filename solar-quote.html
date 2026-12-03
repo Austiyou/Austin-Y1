@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Estimate your home solar system size and compare rough cash prices for string, SolarEdge and Enphase in Southwest Missouri.">
+<link rel="canonical" href="https://www.therootedrenovations.org/solar-quote.html">
+<title>Rough Solar Estimate | Rooted Renovations LLC</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.quote {max-width: 52rem; padding: 2rem 0 3rem; }
+.quote [hidden] {display:none!important;}
+.quote fieldset {min-width:0; margin:0; border:0; padding:0}
+.quote label {display:block; font-weight:600;}
+.quote input, .quote select {margin:.2rem 0 .8rem; min-height:2.6rem;}
+.quote small {display:block; margin:0 0 .75rem;}
+.quote .fields {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:.7rem;}
+.quote .stage {padding:clamp(1rem,4vw,1.6rem);}
+.quote .stage h2 {margin:.1em 0 .45em;}
+.quote .muted {color:#49564b;}
+.quote .back {margin-left:auto;}
+.quote :focus-visible {outline:3px solid #16482a; outline-offset:4px;}
+.quote .callout {border-left:.28rem solid #266540; padding:.5rem .85rem;background:#eef5ef;}
+.quote .btn {min-height:2.65rem;}
+.quote .table-wrap {max-width:100%; overflow-x:auto;}
+.quote table {width:100%; border-collapse:collapse;text-align:left;}
+.quote th, .quote td {padding:.6rem;border-bottom:1px solid #d3ddd5;vertical-align:top;}
+@media(max-width:530px){.quote .stage{padding:.85rem}.quote table{font-size:.875rem}.quote th,.quote td{padding:.35rem}}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html">Rooted Renovations</a><nav aria-label="Main"><a href="services.html">Services</a><a href="contact.html">Contact</a></nav></div></header>
+<main class="container quote">
+<p class="eyebrow">Rooted Renovations LLC · Residential &amp; commercial solar</p>
+<h1>What could solar look like for your property?</h1>
+<p class="lead">Use your electric bills to estimate system size and compare rough home solar cash prices. Business and church projects can start here and request site-specific pricing.</p>
+<p id="progress" aria-live="polite"></p>
+<noscript><p>This estimator needs JavaScript. <a href="contact.html#lead-form">Request a quote instead.</a></p></noscript>
+<form id="estimator" autocomplete="off" hidden>
+<section class="card stage" data-stage="0" aria-labelledby="stage-0">
+<h2 tabindex="-1" id="stage-0">Start with your electric use</h2>
+<p>Grab your utility’s usage history. Enter <strong>kWh, not dollars</strong>, so we can size from your actual usage. No bills need to be uploaded.</p>
+<label for="utility">Electric company</label><input id="utility" type="text" maxlength="120" required>
+<label for="mode">How do you want to enter usage?</label><select id="mode"><option value="monthly">12 monthly kWh readings</option><option value="annual">One annual kWh total</option></select>
+<div id="monthly-group"><p class="muted" id="usage-note">Use 12 consecutive billing periods. Enter 0 for a true zero-usage month.</p><div class="fields" id="months"></div></div>
+<div id="annual-group" hidden><label for="annual">12-month electricity total (kWh)</label><input id="annual" type="number" min="1" max="100000000" step="any" inputmode="decimal" disabled required></div>
+<p id="usage-error" role="alert" hidden>Enter a total greater than zero to get a useful estimate.</p>
+<div class="cta-row"><button class="btn" type="button" data-next>Next: Your goals</button></div>
+</section>
+<section class="card stage" data-stage="1" aria-labelledby="stage-1" hidden>
+<h2 tabindex="-1" id="stage-1">What do you want solar to do?</h2>
+<p>Your answers help frame the estimate. Solar can offset some electricity purchases, but it doesn’t eliminate utility fees, and standard grid-tied solar does not normally provide backup during outages.</p>
+<label for="property">Property type</label><select id="property" required><option value="">Choose one</option><option value="residential">Home</option><option value="commercial">Business, church or other commercial property</option><option value="other">Other / not sure</option></select>
+<label for="goal">Main priority</label><select id="goal" required><option value="">Choose one</option><option value="bill">Reduce electricity purchases</option><option value="cost">Compare upfront and monthly costs</option><option value="backup">Explore outage protection</option><option value="options">Understand my options first</option></select>
+<div class="fields"><div><label for="bill">Typical monthly electric bill ($, optional)</label><input id="bill" type="number" min="0" max="10000000" step="any" inputmode="decimal"><small class="muted">For context only; not a savings estimate.</small></div>
+<div><label for="added">Expected new electricity use (kWh/year, optional)</label><input id="added" type="number" min="0" max="100000000" step="any" inputmode="decimal"><small class="muted">For example, an EV, heat pump or added equipment. Leave blank if unsure.</small></div></div>
+<label for="roof">How much shade or roof work should we plan for?</label><select id="roof" required><option value="">Choose one</option><option value="clear">Little shade; roof in good shape</option><option value="shade">Trees, shade or multiple roof angles</option><option value="roof">Roof work likely needed</option><option value="unknown">Not sure yet / not a rooftop project</option></select>
+<div class="cta-row"><button class="btn secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next: Equipment options</button></div>
+</section>
+<section class="card stage" data-stage="2" aria-labelledby="stage-2" hidden>
+<h2 tabindex="-1" id="stage-2">Choose a setup to explore</h2>
+<p>You don’t have to choose a brand to request a quote. Your roof, shade, service and design may change which options make sense.</p>
+<div class="table-wrap" role="region" aria-label="Solar equipment comparison" tabindex="0"><table><thead><tr><th scope="col">Setup</th><th scope="col">How it works</th></tr></thead><tbody>
+<tr><th scope="row">Traditional string inverter</th><td>Groups of panels feed a central inverter. A candidate for straightforward layouts, subject to design and equipment requirements.</td></tr>
+<tr><th scope="row">SolarEdge with optimizers</th><td>Panel-level DC optimization paired with a central inverter. Different from a traditional string-only setup.</td></tr>
+<tr><th scope="row">Enphase microinverters</th><td>Microinverters convert power at the panel level. Final layout, service and equipment compatibility matter.</td></tr>
+</tbody></table></div>
+<label for="system">Your preference</label><select id="system" required><option value="compare">Compare all / not sure</option><option value="string">Traditional string inverter</option><option value="solaredge">SolarEdge with optimizers</option><option value="enphase">Enphase microinverters</option></select>
+<div class="cta-row"><button class="btn secondary" type="button" data-back>Back</button><button class="btn" type="submit">Show my rough estimate</button></div>
+</section>
+</form>
+<section id="result" class="card stage" aria-labelledby="result-title" hidden>
+<h2 tabindex="-1" id="result-title">Rough solar estimate</h2>
+<p class="callout"><strong>Planning estimate only.</strong> Not a binding quote, loan offer, utility savings forecast, or promise of production. The estimate does not check your roof, shade, electrical service, or utility approval.</p>
+<p><strong>Your estimated annual electricity use:</strong> <span id="result-usage"></span> kWh (including any expected additional use).</p>
+<p><strong>Illustrative system size:</strong> <span id="result-size"></span> kW DC.</p>
+<p class="muted" id="sizing-method"></p>
+<p id="bill-context" hidden></p>
+<p id="property-context"></p>
+<p id="goal-context"></p>
+<h3>Rough installed cash price</h3>
+<div id="pricing"></div>
+<p class="muted">Cash estimates assume a standard solar-only installation. Batteries, roof work, unusual electrical upgrades and site-specific charges are not included. No incentives or utility savings are deducted. Your utility bill is separate.</p>
+<p class="callout"><strong>Want to pay monthly?</strong> Select financing when you request a quote. Payment, fees, and eligibility depend on the financing options available for your project. No payment amount is quoted here.</p>
+<div class="cta-row"><a class="btn" href="#lead-form">Request a site-specific quote</a><button class="btn secondary" type="button" id="edit">Edit my answers</button></div>
+<hr>
+<form id="lead-form" class="form" method="post" action="https://formspree.io/f/xdabrwee">
+<h3>Request a site-specific quote</h3>
+<p>Send your estimate details to Rooted Renovations LLC so we can follow up. Your contact details and usage are sent only when you submit this request. <a href="privacy.html">Privacy policy</a>.</p>
+<div class="fields"><div><label for="first">First name</label><input type="text" name="firstName" id="first" maxlength="80" autocomplete="given-name" required></div><div><label for="last">Last name</label><input type="text" name="lastName" id="last" maxlength="80" autocomplete="family-name" required></div></div>
+<label for="address">Service address, including city, state and ZIP</label><input type="text" name="location" id="address" maxlength="240" autocomplete="street-address" required>
+<label for="email">Email</label><input type="email" name="email" id="email" maxlength="160" autocomplete="email" required>
+<label for="payment-choice">How would you like to pay?</label><select name="paymentPreference" id="payment-choice"><option>Compare cash and financing</option><option>Cash</option><option>Show me financing options</option><option>Not sure yet</option></select>
+<input type="hidden" name="name" id="lead-name"><input type="hidden" name="interest" value="Request a Quote"><input type="hidden" name="projectType" value="Solar Installation"><input type="hidden" name="message" id="lead-message">
+<button class="btn" type="submit">Send my quote request</button>
+<p id="form-status" aria-live="polite"></p>
+</form>
+</section>
+</main>
+<script>
+(()=>{
+'use strict';
+// Example-only sizing assumptions, not estimates from site-specific production software.
+const config = {
+  yieldLow: 1100, yieldHigh: 1450, annualTarget: 0.8,
+  residential: { string: 2.50, solaredge: 2.85, enphase: 2.85 }
+};
+const systems={string:'Traditional string inverter',solaredge:'SolarEdge with optimizers',enphase:'Enphase microinverters'};
+const $=id=>document.getElementById(id);
+function sizing(use, added=0) {
+  const annual=use+added;
+  if(!Number.isFinite(annual)||annual<=0) return null;
+  return {annual,low:annual*config.annualTarget/config.yieldHigh,high:annual*config.annualTarget/config.yieldLow};
+}
+function priceFor(segment, system, lowKw, highKw) {
+  const rate=segment==='residential'?config.residential[system]:null;
+  if(!Number.isFinite(rate)) return null;
+  return [Math.floor(lowKw*rate*10)*100,Math.ceil(highKw*rate*10)*100];
+}
+const fields=Array.from({length:12},(_,i)=>{
+  const div=document.createElement('div'),label=document.createElement('label'),el=document.createElement('input');
+  el.id='kwh-'+(i+1);label.htmlFor=el.id;label.textContent='Month '+(i+1)+' (kWh)';el.type='number';el.min='0';el.max='10000000';el.step='any';el.inputMode='decimal';el.required=true;
+  el.setAttribute('aria-describedby','usage-note');div.append(label,el);$('months').append(div);return el;
+});
+const form=$('estimator'), stages=Array.from(document.querySelectorAll('[data-stage]'));
+let stage=0;
+const numberValue=el=>el.value===''?0:el.valueAsNumber;
+const usage=()=>$('mode').value==='annual'?numberValue($('annual')):fields.reduce((sum,f)=>sum+numberValue(f),0);
+const formatter=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
+const dollars=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const fmt=n=>formatter.format(n);
+function toggleUsage() {
+  const annual=$('mode').value==='annual';
+  $('annual-group').hidden=!annual;$('annual').disabled=!annual;
+  $('monthly-group').hidden=annual;fields.forEach(f=>{f.disabled=annual;});$('usage-error').hidden=true;
+}
+function show(next,focus=true){
+  stage=next;
+  stages.forEach((s,i)=>{s.hidden=i!==stage;});
+  $('result').hidden=stage!==3;form.hidden=stage===3;
+  $('progress').textContent=stage===3?'Estimate ready':'Step '+(stage+1)+' of 3';
+  if(focus)(stage===3?$('result-title'):stages[stage].querySelector('h2')).focus();
+}
+function valid(){
+  const inputs=stages[stage].querySelectorAll('input:not([disabled]), select:not([disabled])');
+  for(const el of inputs){if(!el.reportValidity())return false;}
+  if(stage===0 && (!Number.isFinite(usage())||usage()<=0)){$('usage-error').hidden=false;return false;}
+  return true;
+}
+function displayPricing(est){
+  const wrap=$('pricing'), segment=$('property').value, system=$('system').value;
+  const selected=system==='compare'?Object.keys(systems):[system];
+  wrap.replaceChildren();
+  for(const key of selected){
+    const p=document.createElement('p'), strong=document.createElement('strong');
+    strong.textContent=systems[key]+': ';p.append(strong);
+    const price=priceFor(segment,key,est.low,est.high);
+    if(!price) p.append('Request a site-specific cash quote.');
+    else p.append(dollars.format(price[0])+' to '+dollars.format(price[1])+' at $'+config.residential[key].toFixed(2)+'/W.');
+    wrap.append(p);
+  }
+}
+function showResult(){
+  const est=sizing(usage(),numberValue($('added')));if(!est){show(0);return;}
+  $('result-usage').textContent=fmt(est.annual);
+  const lo=Math.floor(est.low*10)/10, hi=Math.ceil(est.high*10)/10;
+  $('result-size').textContent=(lo===0?'under '+fmt(hi):fmt(lo)+' to '+fmt(hi));
+  $('sizing-method').textContent='This example targets '+fmt(config.annualTarget*100)+'% of your annual kWh, using an illustrative '+fmt(config.yieldLow)+' to '+fmt(config.yieldHigh)+' kWh of annual production per installed kW. An annual kWh target is not the same as a bill reduction.';
+  const bill=numberValue($('bill'));
+  $('bill-context').hidden=!(bill>0);
+  $('bill-context').textContent='Current bill you entered: '+dollars.format(bill)+' per month. This is a reference point, not projected savings.';
+  $('property-context').textContent=({
+    clear:'A site review is still needed to confirm roof conditions, layout and usable area.',
+    shade:'Shade and multiple roof angles can change production and may affect the equipment choice.',
+    roof:'Coordinate roof work and timing before choosing the solar layout.',
+    unknown:'A site review can identify mounting options and usable space.'
+  })[$('roof').value];
+  $('goal-context').textContent=({
+    bill:'The share of your bill that solar can offset depends on when you use power and how your utility handles surplus generation.',
+    cost:'Compare total cash cost, down payment, financing costs, and the remaining utility bill before deciding.',
+    backup:'Ask for a separate battery and backup review. This sizing result does not include batteries.',
+    options:'Use these equipment descriptions to start a site-specific conversation.'
+  })[$('goal').value];
+  displayPricing(est);
+  show(3);
+}
+$('mode').addEventListener('change',toggleUsage);
+$('monthly-group').addEventListener('input',()=>{$('usage-error').hidden=true;});
+$('annual').addEventListener('input',()=>{$('usage-error').hidden=true;});
+form.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>{if(valid())show(stage+1);}));
+form.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(stage-1)));
+form.addEventListener('submit',e=>{e.preventDefault();if(!valid())return;if(stage<2)show(stage+1);else showResult();});
+form.noValidate=true;
+$('edit').addEventListener('click',()=>show(0));
+$('lead-form').addEventListener('submit',()=>{
+  $('lead-name').value=[$('first').value.trim(),$('last').value.trim()].join(' ');
+  const label=id=>$(id).selectedOptions[0]?.textContent||$(id).value;
+  $('lead-message').value=[
+    'Submitted through the solar estimator.',
+    'Electric company: '+$('utility').value.trim(),
+    '12-month usage: '+fmt(usage())+' kWh',
+    $('mode').value==='monthly'?'Monthly kWh: '+fields.map(numberValue).join(', '):'Usage entered as an annual total.',
+    'Expected additional annual kWh: '+fmt(numberValue($('added'))),
+    'Property: '+label('property'),
+    'Priority: '+label('goal'),
+    'Roof: '+label('roof'),
+    'Equipment: '+label('system'),
+    'Payment interest: '+label('payment-choice'),
+    'Rough sizing result: '+$('result-size').textContent+' kW DC'
+  ].join('\n');
+});
+toggleUsage();show(0,false);
+})();
+</script>
+<script src="script.js"></script>
+</body>
+</html>
