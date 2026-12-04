@@ -11,9 +11,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.therootedrenovations.org/" />
   <link rel="canonical" href="https://www.therootedrenovations.org/" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=photos-20261204" />
 </head>
-<body>
+<body class="home-page">
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="index.html">Rooted Renovations</a>
@@ -24,7 +24,9 @@
   </header>
 
   <main>
-    <section class="hero container">
+    <section class="home-hero" aria-label="Rooted Renovations solar services">
+      <div class="container home-hero-grid">
+      <div class="home-hero-copy">
       <p class="eyebrow">Southwest Missouri • Joplin • Neosho • Carthage • Webb City • Springfield</p>
       <h1>Solar Installation, Removal &amp; Maintenance</h1>
       <p class="lead">Rooted Renovations LLC helps businesses and nonprofits, including churches, plan and install solar, works with roofers to remove and reinstall panels, and helps homeowners keep existing solar systems maintained.</p>
@@ -33,9 +35,15 @@
         <a class="btn secondary" href="contact.html?service=commercial#lead-form">Request a Commercial Solar Quote</a>
         <a class="btn secondary" href="tel:+14175920300">Call (417) 592-0300</a>
       </div>
+      </div>
+      <figure class="home-hero-photo">
+        <img src="assets/rooted-rooftop-array.webp" alt="Finished solar panel array across a sloped residential roof" width="1120" height="777" fetchpriority="high">
+        <figcaption><a href="portfolio.html#solar-projects">See more rooftop solar photos <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+      </div>
     </section>
 
-    <section class="container section">
+    <section class="container section home-services">
       <h2>Core Services</h2>
       <div class="grid three">
         <article class="card"><h3>Commercial Solar Installation</h3><p>Solar proposals for businesses, nonprofits, and commercial property owners. We review electricity use, roof conditions, and project goals to define a system and scope.</p><a href="services.html#commercial-solar">Explore commercial solar</a></article>
