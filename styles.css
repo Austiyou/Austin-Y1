@@ -42,3 +42,66 @@ input,select,textarea{width:100%;border:1px solid #ced9d2;border-radius:.45rem;p
 .home-services .card:hover,.home-services .card:focus-within{box-shadow:0 7px 20px #203e2f20;border-top-color:#a9782c}
 }
 @keyframes rooted-photo-in{from{opacity:.82;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Rooted's site-wide palette: chocolate, oat, and forest. */
+:root{
+  --cocoa:#41291f;--dark-cocoa:#302018;--warm-text:#352b24;--oat:#f6efe4;
+  --paper:#fffcf6;--clay:#754635;--copper:#9b6237;--sand:#d8c2a5;
+  --forest:#27543e;--sage:#e6eee5;--cream-text:#fff5e5;
+  --bg:var(--oat);--text:var(--warm-text);--card:var(--paper);--accent:var(--forest);--muted:#645247
+}
+body{background:var(--bg);color:var(--text)}
+.site-header{background:#fff8ed;border-bottom:1px solid #bc9b7d;backdrop-filter:none}
+.site-header .brand{color:var(--cocoa);font-weight:800;letter-spacing:-.025em}
+.site-header nav a{color:var(--cocoa);text-underline-offset:.3em}
+.site-header nav a:hover,.site-header nav a:focus-visible{color:#244b38;text-decoration:underline}
+main a:not(.btn),.breadcrumbs a{color:#24523a;text-underline-offset:.19em}
+.home-hero .home-hero-photo a:not(.btn){color:#f9f6e9}
+h2,h3{color:var(--cocoa)}
+.btn:not(.secondary){background:var(--forest);color:#fff8ec}
+.btn.secondary{background:#edddc7;color:#41291f}
+.home-hero .btn:not(.secondary){background:#f2ce88;color:#1a3327}
+.home-hero .btn.secondary{background:transparent;color:#f9f6e9}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #83512d;outline-offset:3px}
+.home-hero a:focus-visible{outline-color:#f2ce88}
+.card{border-color:var(--sand);box-shadow:0 7px 20px #5836200d}
+main:not(.quote) .card:not(.project-photo){border-top:2px solid #ad886b}
+.home-page main .home-services .card{border-top:3px solid #50836a}
+details{border-color:var(--sand);background:var(--paper)}
+details summary{font-weight:650;color:var(--cocoa)}
+input,select,textarea{border-color:#9e826c;color:var(--warm-text);background:#fffefa}
+.breadcrumbs{color:#655246}
+.site-intro{
+  position:relative;isolation:isolate;overflow:hidden;margin:0 0 1.4rem;
+  padding:clamp(1.15rem,3.6vw,2.65rem);border-radius:1rem;border:1px solid #835e49;
+  background:linear-gradient(110deg,#39251d 8%,#694635 100%);color:var(--cream-text)
+}
+.site-intro::before{
+  position:absolute;z-index:-1;inset:0;content:"";pointer-events:none;
+  background:repeating-linear-gradient(132deg,transparent 0 28px,#f1d3a6 28px 29px,transparent 29px 55px);
+  opacity:.09;mask-image:linear-gradient(to left,#000,transparent 65%)
+}
+.site-intro h1{color:inherit;max-width:25ch;font-size:clamp(1.85rem,4.6vw,3.35rem);line-height:1.06;letter-spacing:-.03em;margin:.24rem 0 0}
+.site-intro .site-intro-kicker{display:block;color:#f6cd93;font-size:.76rem;font-weight:750;letter-spacing:.115em;text-transform:uppercase}
+.site-intro.sage{background:#dfeadd;color:#234231;border-color:#aac2ae}
+.site-intro.sage::before{opacity:.15;background:repeating-linear-gradient(132deg,transparent 0 28px,#5e816b 28px 29px,transparent 29px 55px)}
+.site-intro.sage .site-intro-kicker{color:#315f44}
+.site-intro.sand{background:#f0dfc6;color:#442b21;border-color:#cba77f}
+.site-intro.sand::before{opacity:.18;background:repeating-linear-gradient(132deg,transparent 0 28px,#aa8059 28px 29px,transparent 29px 55px)}
+.site-intro.sand .site-intro-kicker{color:#684131}
+.site-footer{border-top:3px solid #c39b63;background:var(--dark-cocoa);color:#f1dfce}
+.site-footer h3,.site-footer h4{color:#fff3df}
+.site-footer a{color:#f8d499;text-decoration:underline;text-underline-offset:.19em}
+.site-footer a:focus-visible{outline-color:#f8d499}
+.footer-grid{padding:1rem 0}
+@media(max-width:550px){
+  .site-header .nav-wrap{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.55rem 0}
+  .site-header nav{gap:.35rem 1rem}
+  .site-header nav a{font-size:.875rem;padding:.23rem 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .site-intro{animation:rooted-intro-in .32s ease-out both}
+  .btn{transition:box-shadow .18s ease}
+  .btn:hover{box-shadow:0 4px 12px #3020182c}
+}
+@keyframes rooted-intro-in{from{transform:translateY(4px)}to{transform:translateY(0)}}
