@@ -105,3 +105,53 @@ input,select,textarea{border-color:#9e826c;color:var(--warm-text);background:#ff
   .btn:hover{box-shadow:0 4px 12px #3020182c}
 }
 @keyframes rooted-intro-in{from{transform:translateY(4px)}to{transform:translateY(0)}}
+
+/* Mostly-dark surfaces, with photos and diagrams left in their native colors. */
+:root{
+  color-scheme:dark;
+  --bg:#2d1e17;--text:#f7ead9;--warm-text:#f7ead9;--muted:#d2b9a4;--card:#483126;
+  --cocoa:#f6e5d0;--paper:#483126;--sand:#9b7458;--dark-cocoa:#241711;
+  --accent:#e7b687;--forest:#27543e;--cream-text:#fff2dd;
+}
+body{background:linear-gradient(155deg,#302017 0%,#39271e 52%,#2b1c15 100%);color:var(--text)}
+body.home-page{background:linear-gradient(145deg,#352116 0%,#412b20 58%,#2c1c15 100%)}
+.site-header{background:#2e1d16;border-color:#886345}
+.site-header .brand,.site-header nav a{color:#f8ead7}
+.site-header nav a:hover,.site-header nav a:focus-visible{color:#f6c799}
+main a:not(.btn),.breadcrumbs a,.home-services .card a{color:#f5cd9e}
+.home-hero .home-hero-photo a:not(.btn){color:#f9f6e9}
+.breadcrumbs{color:var(--muted)}
+h2,h3{color:#fff0db}
+.eyebrow,.kpi{color:#efc396}
+.card{background:#462f23;border-color:#8c684d;box-shadow:0 8px 24px #180e0a33}
+main:not(.quote) .card:not(.project-photo){border-top-color:#af825d}
+.home-page main .home-services .card{background:#493123;border-top-color:#b99064}
+.home-page main .home-services .card:nth-child(2){background:#344638;border-top-color:#869a7d}
+.home-page main .home-services .card:nth-child(3){background:#4d3429;border-top-color:#cca17d}
+.home-page main .home-services .card a:not(.btn){color:#f7cc9f}
+.project-photo figcaption{color:#f7ead9}
+.pill-list li{background:#3a5141;color:#f0e9d9}
+details{background:#3f2a20;border-color:#8d684e}
+details summary{color:#fbebd7}
+input,select,textarea{background:#302019;color:#f9ebd8;border-color:#ab8469}
+input::placeholder,textarea::placeholder{color:#c9ab94;opacity:1}
+.btn:not(.secondary){background:#edbe8a;color:#2f1d13}
+.btn.secondary{background:#4d3c2e;color:#f7e8d6;box-shadow:inset 0 0 0 1px #a98565}
+.home-hero .btn.secondary{background:transparent;color:#f9f6e9;box-shadow:inset 0 0 0 1px #a5baa9}
+.site-intro{background:linear-gradient(116deg,#43271b 0%,#674333 100%);border-color:#a47756}
+.site-intro.sage{background:linear-gradient(110deg,#223d30,#3b5744);border-color:#7e967e;color:#fff2df}
+.site-intro.sage .site-intro-kicker{color:#e1cca6}
+.site-intro.sand{background:linear-gradient(112deg,#5b3b2a,#75503a);border-color:#a78260;color:#fff2df}
+.site-intro.sand .site-intro-kicker{color:#f9d29a}
+.site-footer{background:#241711;border-top-color:#ad8559}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline-color:#f8ca99}
+body .quote .muted{color:#dec5b1}
+body .quote .callout{background:#3e5444;border-left-color:#d6b487;color:#f9ebd9}
+body .quote .quote-price{background:#38281e;border-color:#987356}
+body .quote .solar-flow{background:#30463a;border-color:#81947f}
+body .quote .solar-flow figcaption{color:#f4e9d8}
+body .quote th,body .quote td{border-color:#84634c}
+body .quote :focus-visible{outline-color:#f8ca99}
+
+/* Existing form states use inline colors intended for light backgrounds. */
+#form-status{color:#f5dcc3!important}
