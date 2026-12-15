@@ -43,6 +43,7 @@
       <label for="location">Project Location</label>
       <input id="location" name="location" placeholder="City / neighborhood" required />
       <label for="message">Project Details</label>
+      <p id="diagnostic-hint" hidden>Tell us what changed and when. Include the inverter brand and any error code or app alert if you know it.</p>
       <textarea id="message" name="message" rows="4" required></textarea>
       <button type="submit" class="btn">Send Request</button>
       <p id="form-status" aria-live="polite"></p>
@@ -55,7 +56,17 @@
   const service = new URLSearchParams(window.location.search).get('service');
   const interest = document.getElementById('interest');
   const project = document.getElementById('projectType');
-  const match = Array.from(project.options).find(option => option.dataset.service && option.dataset.service === service);
+  const diagnostic = service === 'diagnostic';
+  const category = diagnostic ? 'maintenance' : service;
+  const match = Array.from(project.options).find(option => option.dataset.service && option.dataset.service === category);
+  if (diagnostic && match) {
+    // Keep the existing submitted category while clarifying the visit on screen.
+    match.setAttribute('value', match.value);
+    match.textContent = 'Solar Troubleshooting & Diagnostics';
+    document.querySelector('#lead-form h2').textContent = 'Request a One-Time Solar Diagnostic';
+    document.getElementById('diagnostic-hint').hidden = false;
+    document.getElementById('message').setAttribute('aria-describedby', 'diagnostic-hint');
+  }
   if (match) {
     project.value = match.value;
     if (service !== 'maintenance') interest.value = 'Request a Quote';
